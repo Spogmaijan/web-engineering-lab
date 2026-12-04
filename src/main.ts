@@ -2,7 +2,7 @@
 import { getRequired } from "./utils.js";
 
 const schedule = getRequired<HTMLElement>("#schedule");
-const statusElement = getRequired<HTMLElement>("#status");
+const statusElement = getRequired<HTMLElement>("#booking-status");
 
 schedule.addEventListener("click", function (event: MouseEvent) {
   const target = event.target;
@@ -20,16 +20,6 @@ schedule.addEventListener("click", function (event: MouseEvent) {
   const day = button.dataset.day;
 
   if (!day) {
-    return;
-  }
-
-  const selectedButton = Array.from(
-    schedule.querySelectorAll<HTMLButtonElement>("button[data-day]")
-  ).find(function (item) {
-    return item.dataset.day === day;
-  });
-
-  if (!selectedButton) {
     return;
   }
 
